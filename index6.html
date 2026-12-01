@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>神秘的鄰居：領角鴞 - 國小四年級深層閱讀互動網站</title>
+  <!-- 共用樣式：復古奶油／馬卡龍粉彩系 3D Q 版兒童遊戲風格 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.htm" class="logo-group">
+        <div class="logo-badge">🏰</div>
+        <div class="logo-text">
+          <h1>神奇閱讀島</h1>
+          <span>國小四年級 AI 互動閱讀教室</span>
+        </div>
+      </a>
+
+      <!-- 學生座號與姓名輸入區 -->
+      <div class="user-badge">
+        <span>🎒 座號：</span>
+        <input type="text" id="studentSeat" class="seat-input" placeholder="號碼" maxlength="3">
+        <span>姓名：</span>
+        <input type="text" id="studentName" class="name-input" placeholder="名字" maxlength="6">
+      </div>
+
+      <!-- 回首頁與功能快捷鍵 -->
+      <div class="nav-actions">
+        <a href="index.htm" class="btn-3d btn-secondary">🏠 返回首頁</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 文章標題與資訊區 -->
+    <section class="article-header">
+      <h2 id="articleTitle">神秘的鄰居：領角鴞</h2>
+      <div class="article-info-bar">
+        <span class="info-item">📚 <strong id="articleIssue">【得報】第86期「說明」專欄</strong></span>
+        <span class="info-item">✍️ 作者：<span id="articleAuthor">塗振洋</span></span>
+        <span class="info-item">📅 日期：<span id="articleDate">2026年10月2日</span></span>
+        <span class="info-item">⭐ 難易度：<span id="articleDifficulty">★★</span></span>
+      </div>
+    </section>
+
+    <!-- 文章閱讀區 (雙模式切換) -->
+    <section class="reading-section">
+      <div class="section-tabs">
+        <button class="tab-btn active" data-tab="tabGallery">
+          🖼️ 原始圖文排版
+        </button>
+        <button class="tab-btn" data-tab="tabText">
+          📖 清晰好讀文字
+        </button>
+      </div>
+
+      <!-- 模式一：原始雜誌圖片排版畫廊 -->
+      <div class="tab-pane" id="tabGallery" style="display: block;">
+        <div class="tab-content gallery-viewer">
+          <div class="gallery-thumbnails" id="galleryThumbs">
+            <button class="thumb-btn active" data-img="article5_page1.png">
+              <img src="article5_page1.png" alt="第1頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page2.png">
+              <img src="article5_page2.png" alt="第2頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page3.png">
+              <img src="article5_page3.png" alt="第3頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page4.png">
+              <img src="article5_page4.png" alt="第4頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page5.png">
+              <img src="article5_page5.png" alt="第5頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page6.png">
+              <img src="article5_page6.png" alt="第6頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page7.png">
+              <img src="article5_page7.png" alt="第7頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page8.png">
+              <img src="article5_page8.png" alt="第8頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article5_page9.png">
+              <img src="article5_page9.png" alt="第9頁 縮圖">
+            </button>
+          </div>
+          <div class="gallery-main">
+            <img id="mainGalleryImg" src="article5_page1.png" alt="文章內容放大預覽">
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式二：清晰好讀文字 (附朗讀與字級) -->
+      <div class="tab-pane" id="tabText" style="display: none;">
+        <div class="tab-content">
+          <div class="reader-controls">
+            <div class="font-size-group">
+              <span>🔤 文字大小：</span>
+              <button class="font-btn active" data-size="normal">正常</button>
+              <button class="font-btn" data-size="large">放大</button>
+              <button class="font-btn" data-size="xlarge">超大</button>
+            </div>
+            <div class="tts-group">
+              <button class="btn-3d btn-lemon" id="ttsPlayBtn">🔊 全文朗讀</button>
+              <button class="btn-3d btn-secondary" id="ttsStopBtn">⏹️ 停止</button>
+            </div>
+          </div>
+
+          <article class="text-reader font-normal" id="textReader">
+            <!-- 文章段落由 ARTICLE_DATA 自動注入 -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主題互動小遊戲：校園夜探：神秘領角鴞探索大冒險 -->
+    <section class="game-section">
+      <div class="game-header">
+        <h3>🎮 <span id="gameTitle">校園夜探：神秘領角鴞探索大冒險</span></h3>
+        <span class="tag-badge tag-game">四年級探索闖關</span>
+      </div>
+      <div class="game-container">
+        <div class="clock-stage" style="background: radial-gradient(circle, #1E1B4B 0%, #0F172A 70%, #020617 100%); border-radius: var(--radius-md); border: 4px solid #FCD34D; position: relative;">
+          <div style="position: absolute; top: 20px; left: 30px; font-size: 38px;">🌙 ✨</div>
+          
+          <!-- 樹冠與領角鴞角色 -->
+          <div id="owlStage" style="width: 260px; height: 200px; position: relative; margin: 0 auto; display: flex; align-items: center; justify-content: center;">
+            <div style="position: absolute; font-size: 80px; opacity: 0.85;">🌳</div>
+            <div id="owlChar" style="position: relative; font-size: 58px; z-index: 5; transition: transform 0.5s ease; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));">🦉</div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <button class="btn-3d btn-lemon" id="gameCamouflageBtn">🌲 樹冠迷彩找一找</button>
+          <button class="btn-3d btn-secondary" id="gameTurnHeadBtn">🔄 靈活轉頭 270 度！</button>
+          <button class="btn-3d btn-mint" id="gamePerchGripBtn">🐾 對趾抓握與安靜守護</button>
+        </div>
+
+        <div class="game-message-box" id="gameMessage">
+          點擊上方按鈕，探索生活在公園與校園裡的神秘鄰居——領角鴞的超強夜視與身體構造奧秘！
+        </div>
+      </div>
+    </section>
+
+    <!-- 深層閱讀四層次測驗區 (16 題) -->
+    <section class="quiz-section">
+      <div class="quiz-header">
+        <h3>🎯 深層閱讀四層次闖關測驗</h3>
+        <span class="tag-badge tag-reading">全方位 16 題選擇題</span>
+      </div>
+
+      <!-- 四層次快速切換鈕 -->
+      <div class="level-nav">
+        <button class="level-pill active" data-level="all">🌟 全部題目 (16)</button>
+        <button class="level-pill" data-level="1">🔍 第一層：字面理解 (4)</button>
+        <button class="level-pill" data-level="2">💡 第二層：推論理解 (4)</button>
+        <button class="level-pill" data-level="3">⚖️ 第三層：批判評價 (4)</button>
+        <button class="level-pill" data-level="4">🚀 第四層：應用創造 (4)</button>
+      </div>
+
+      <!-- 題目渲染清單 -->
+      <div id="quizList">
+        <!-- 題目由 script.js 渲染 -->
+      </div>
+    </section>
+
+    <!-- 開放式思考題 (深度探究) 與 50 字防呆 -->
+    <section class="open-ended-section">
+      <div class="open-header">
+        <span style="font-size: 28px;">💭</span>
+        <h3>開放式思考題（深度探究）</h3>
+      </div>
+
+      <div class="open-prompt-box" id="openEndedPrompt">
+        思考題提示內容載入中...
+      </div>
+
+      <textarea id="openEndedInput" class="open-textarea" placeholder="請在此寫下你的精彩想法，分享你的生活經驗與豐富創意...（請至少寫滿 50 個字，完成後才能點擊送出喔！）"></textarea>
+
+      <!-- 50 字即時狀態與防呆提醒條 -->
+      <div class="char-counter-bar">
+        <div id="openEndedStatus" class="char-status under">
+          ✏️ 目前寫了 <strong>0</strong> 個字，再多寫 <strong>50</strong> 個字就能分享你的思考囉！加油，你可以的！✨
+        </div>
+        <button id="openEndedSubmitBtn" class="btn-3d btn-mint btn-disabled" disabled>
+          🚀 送出我的思考
+        </button>
+      </div>
+
+      <!-- 智慧評分結果卡片 -->
+      <div class="grading-result-card" id="openEndedResultCard">
+        <!-- 評分結果將在此動態顯示 -->
+      </div>
+    </section>
+
+    <!-- 學習成果統計與成績單匯出 -->
+    <section class="report-section">
+      <div class="section-title">
+        <h3>📊 學習成果與證書</h3>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">選擇題答對率</div>
+          <div class="stat-value" id="statCorrectCount">0 / 16</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">測驗總得分</div>
+          <div class="stat-value" id="statTotalScore">0 分</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">作答進度</div>
+          <div class="stat-value" id="statAnsweredProgress">0 / 16</div>
+        </div>
+      </div>
+
+      <!-- 榮譽證書與成績單預覽 (適合截圖與列印) -->
+      <div class="certificate-preview" id="certificateArea">
+        <div class="cert-header">
+          <h4>🏆 國小深層閱讀小達人 · 學習證書 🏆</h4>
+          <p>恭喜完成本篇深度閱讀挑戰，展現優秀的思考與探索力！</p>
+        </div>
+
+        <div class="cert-student-info">
+          <span>🎒 座號：<strong class="display-seat">--</strong></span>
+          <span>👦 姓名：<strong class="display-name">同學</strong></span>
+        </div>
+
+        <div class="cert-content">
+          <p>📝 <strong>四層次閱讀測驗成果：</strong><span id="certQuizScore">尚未完成</span></p>
+          <p>💡 <strong>開放式思考題評定：</strong><span id="certOpenScore">尚未評定</span></p>
+          <div style="margin: 12px 0; background: #FFF9ED; padding: 12px; border-radius: 8px; border-left: 4px solid #F59E0B;">
+            <strong>💬 學生思考作答：</strong>
+            <p id="certOpenText" style="margin-top: 6px; font-style: italic;">（送出思考題後將在此顯示）</p>
+          </div>
+          <p>👨‍🏫 <strong>老師智慧回饋評語：</strong><span id="certTeacherFeedback">完成思考題後自動生成</span></p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap;">
+        <button class="btn-3d btn-primary" id="exportCsvBtn">📥 匯出學習成績 (CSV)</button>
+        <button class="btn-3d btn-secondary" id="printCertBtn">🖨️ 列印 / 存為PDF學習證明</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🌟 國小四年級深層閱讀互動教材產生系統 · 讓每個孩子愛上思考與閱讀 🌟</p>
+  </footer>
+
+  <!-- 共用互動腳本 -->
+  <script src="script.js"></script>
+
+  <!-- 本篇文章專屬資料設定 -->
+  <script>
+    window.ARTICLE_DATA = {
+      id: 5,
+      title: "神秘的鄰居：領角鴞",
+      issue: "【得報】第86期「說明」專欄",
+      author: "塗振洋",
+      date: "2026年10月2日",
+      difficulty: "★★",
+      gameTitle: "校園夜探：神秘領角鴞探索大冒險",
+      gradingKeywords: [
+        '領角鴞', '貓頭鷹', '公園', '校園', '學校', '樹木', '樹洞', '眼睛', '幼鳥', '安靜', '距離', '干擾', '保護', '守護', '鄰居', '夜間', '休息', '食物', '農藥', '環境', '行動', '同學', '友善', '生活'
+      ],
+      paragraphs: [
+        {
+          tag: "段落 [P1]",
+          title: "夜幕下的神秘主角：臺灣的貓頭鷹",
+          content: "如果晚上到公園走一走，仔細聽聽周圍的聲音，也許在不遠處的樹上，就藏著一位神秘的鄰居。牠白天幾乎不出聲，也不容易被發現；等到夜幕低垂，才張開一雙圓滾滾的大眼睛，開始牠的夜間生活。牠就是我們這一期要介紹的主角——領角鴞。在臺灣的野外，大約可以觀察到 12 種貓頭鷹。嚴格來說，「貓頭鷹」只是一個通稱，在自然科學上，我們通常以「鴞」來稱呼牠們。"
+        },
+        {
+          tag: "段落 [P2]",
+          title: "文化印記與天然迷彩衣",
+          content: "不同地方的人們對貓頭鷹有不同看法：在西方常被視為智慧的象徵；在日本常被看作福氣與平安的象徵；在華人社會則因「鴞」與「梟」讀音相近，常與陰暗聯想在一起。但在野外遇見牠，圓滾滾的大眼睛實在很可愛！而在臺灣的 12 種貓頭鷹中，領角鴞常生活在平地、郊外、甚至都市公園與學校校園中。牠是中小型貓頭鷹，全身呈灰褐色帶著斑紋，白天躲在樹冠陰暗處，身上的顏色就像天然迷彩衣，和樹幹融為一體。"
+        },
+        {
+          tag: "段落 [P3]",
+          title: "角羽與領圈：名字的由來",
+          content: "仔細看領角鴞，會發現牠頭上有一對可以豎起來的「角羽」，看起來就像長了兩隻小角，又有點像耳朵。脖子附近還有一圈淺色、像項圈一樣的羽毛斑紋，所以才有了「領角鴞」這個名字。（補充：臺灣最大的貓頭鷹是黃魚鴞，最小型的是鵂鶹，冬季還有來臺度冬的短耳鴞）。"
+        },
+        {
+          tag: "段落 [P4]",
+          title: "超強夜視與靈活旋轉 270 度的脖子",
+          content: "到了夜晚，領角鴞的眼睛有極豐富的「視桿細胞」，在微弱光線下也能看清動靜；眼睛長在前方具有良好立體感，更容易判斷獵物位置。不過牠的眼球無法自由轉動，因此發展出非常靈活的頸部——頭部可以轉動大約 270 度！白天牠通常在睡覺，若在樹下觀察，只要保持距離、不製造聲音，就能讓牠安心休息。"
+        },
+        {
+          tag: "段落 [P5]",
+          title: "可對轉的第四趾與樹洞築巢",
+          content: "領角鴞有四根腳趾，特別的是「第四根腳趾」非常靈活，可向前、向後轉動！攀爬或抓獵物時轉到後方，形成「前二後二」的排列，抓得更牢固。繁殖期時大多利用樹木現成的樹洞築巢產卵。牠是肉食性猛禽，會捕捉昆蟲、蜥蜴、青蛙、老鼠甚至小型鳥類餵養幼鳥。"
+        },
+        {
+          tag: "段落 [P6]",
+          title: "落巢幼鳥的正確守護觀念",
+          content: "幼鳥學飛時偶爾會掉到地面。如果在樹下遇見幼鳥，不要急著「救」牠！先停下腳步、保持距離觀察，親鳥往往就在附近守護。幼鳥會半飛半爬回到樹上。只要幼鳥沒有明顯外傷且附近沒有貓狗危險，少一點人為干預才是最好的幫助，避免中斷親鳥照顧。"
+        },
+        {
+          tag: "段落 [P7]",
+          title: "與神秘鄰居溫柔共存",
+          content: "領角鴞是公園與校園中常能遇見的鄰居。下一次如果看見樹上的大眼睛，記得不要大聲喧嘩、不要靠近，安靜地保持距離。給牠一個安全寧靜的休息站，這份大自然的奇蹟就會一直在我們身邊！"
+        }
+      ],
+      openEndedPrompt: "💡 深度探究題目：領角鴞常生活在我們身邊的都市公園或學校校園中，是名副其實的『神秘鄰居』。作者提醒我們：如果遇到在樹上休息或落巢的幼鳥，『少一點人為干預，保持安靜與距離，反而可能是對牠最好的幫助』。如果你的學校或住家附近的公園也出現了領角鴞，你和同學們可以採取哪些具體的『友善行動』，為這位神秘鄰居營造一個安全、舒適又不受驚擾的生活環境呢？請結合你在課文中學到的習性（例如：白天休息、夜間捕食、樹洞繁殖、食物鏈平衡），寫下你的溫暖思考與行動方案吧！（請至少寫滿 50 個字，輸入框會自動過濾空格喔！）",
+      questions: [
+        // 第一層：字面理解 (4題)
+        {
+          id: 1,
+          level: 1,
+          question: "在自然科學分類與正式稱呼上，我們通常以哪一個字來指稱俗稱的「貓頭鷹」？",
+          options: [
+            "隼",
+            "鵰",
+            "鴞",
+            "雀"
+          ],
+          correct: 3,
+          explanation: "文中第一段指出：「嚴格來說，『貓頭鷹』只是一個通稱，在自然科學上，我們通常以『鴞』來稱呼牠們。」",
+          quote: "段落[P1]：「在自然科學上，我們通常以『鴞』來稱呼牠們。」"
+        },
+        {
+          id: 2,
+          level: 1,
+          question: "領角鴞的名字由來，是因為牠頭上有一對可以豎立的小角羽，以及脖子附近有什麼外觀特徵？",
+          options: [
+            "掛著一個發亮的銀色鈴鐺",
+            "有一圈淺色、像項圈一樣的羽毛斑紋",
+            "長著三根長長的大冠羽",
+            "圍著一條鮮艷的彩虹斑紋"
+          ],
+          correct: 2,
+          explanation: "文中第三段指出：「脖子附近還有一圈淺色、像項圈一樣的羽毛斑紋，所以才有了『領角鴞』這個名字。」",
+          quote: "段落[P3]：「脖子附近還有一圈淺色、像項圈一樣的羽毛斑紋，所以才有了『領角鴞』這個名字。」"
+        },
+        {
+          id: 3,
+          level: 1,
+          question: "領角鴞的眼球無法像人類一樣在眼窩裡轉動，但牠靠著非常靈活的頸部，頭部大約可以轉動幾度來觀察身後？",
+          options: [
+            "大約 90 度",
+            "大約 180 度",
+            "大約 360 度完全轉一整圈",
+            "大約 270 度"
+          ],
+          correct: 4,
+          explanation: "文中第四段記載：「領角鴞的頸部非常靈活，頭部可以轉動大約 270 度。」",
+          quote: "段落[P4]：「領角鴞的頸部非常靈活，頭部可以轉動大約 270 度。」"
+        },
+        {
+          id: 4,
+          level: 1,
+          question: "領角鴞的四根腳趾中，哪一根腳趾特別靈活，可以向前或向後轉動，在抓住獵物時形成「前二後二」的排列？",
+          options: [
+            "第四根腳趾",
+            "第一根腳趾",
+            "第二根腳趾",
+            "第三根腳趾"
+          ],
+          correct: 1,
+          explanation: "文中第五段明確說明：「領角鴞雖然也是四根腳趾，但牠的第四根腳趾非常靈活，可以向前、向後轉動……形成前二後二的排列。」",
+          quote: "段落[P5]：「領角鴞雖然也是四根腳趾，但牠的第四根腳趾非常靈活，可以向前、向後轉動。」"
+        },
+
+        // 第二層：推論理解 (4題)
+        {
+          id: 5,
+          level: 2,
+          question: "領角鴞白天在樹冠陰暗處休息時，羽毛上的灰褐色斑紋推論能發揮什麼關鍵的生存優勢？",
+          options: [
+            "吸引天敵前來跟牠做朋友",
+            "猶如穿著天然的迷彩衣，與樹幹樹枝融為一體，不易被干擾或捕食",
+            "在白天反射強烈陽光把敵人眼睛刺瞎",
+            "讓羽毛顏色隨時變成鮮豔紅色嚇唬獵物"
+          ],
+          correct: 2,
+          explanation: "課文指出：「身上的顏色就像穿著一件天然的迷彩衣，和樹幹、樹枝融在一起。如果沒有仔細觀察，很容易從牠身邊走過，卻完全沒有發現。」",
+          quote: "段落[P2]：「身上的顏色就像穿著一件天然的迷彩衣，和樹幹、樹枝融在一起。」"
+        },
+        {
+          id: 6,
+          level: 2,
+          question: "領角鴞的雙眼長在「頭部前方」（雙眼視覺），而不像多數鴿子或雀鳥長在兩側，這樣的構造推論主要能帶來什麼獵食好處？",
+          options: [
+            "讓兩隻眼睛可以同時看一本漫畫書",
+            "能隨意讓一隻眼睛睡覺、另一隻眼睛張開",
+            "能產生更良好的立體視覺感，更容易精準判斷獵物的距離與空間位置",
+            "可以完全不用轉頭就看到正後方的敵人"
+          ],
+          correct: 3,
+          explanation: "課文指出：「領角鴞的眼睛長在頭部前方……這樣的構造能讓牠看東西時有更好的立體感，更容易判斷獵物的位置。」",
+          quote: "段落[P4]：「這樣的構造能讓牠看東西時有更好的立體感，更容易判斷獵物的位置。」"
+        },
+        {
+          id: 7,
+          level: 2,
+          question: "如果在校園樹下發現一隻沒有外傷的領角鴞幼鳥，為什麼課文建議「不要急著撿走收留」？",
+          options: [
+            "因為幼鳥身上帶有劇毒",
+            "因為貓頭鷹長大會把學校的窗戶全部打破",
+            "因為學校規定學生不能觸碰校園內的一草一木",
+            "因為親鳥可能就在附近守護，幼鳥具備半爬回樹上的能力，過度人為干預反而會中斷親鳥育雛照顧"
+          ],
+          correct: 4,
+          explanation: "課文說明：「先停下腳步，保持一點距離觀察，因為牠的爸爸媽媽可能就在附近守護著牠……少一點人為干預，反而可能是對牠最好的幫助。如果人類過度接近，甚至把幼鳥帶走，反而可能中斷親鳥照顧牠的過程。」",
+          quote: "段落[P6]：「少一點人為干預，反而可能是對牠最好的幫助。如果人類過度接近，甚至把幼鳥帶走，反而可能中斷親鳥照顧牠的過程。」"
+        },
+        {
+          id: 8,
+          level: 2,
+          question: "文章中提到西方將貓頭鷹視為智慧、日本視為平安福氣、傳統華人社會因諧音聯想陰暗，作者藉由對比想傳達什麼推論？",
+          options: [
+            "動物身上的文化意象往往源自人類主觀的語言與風俗，我們應回歸客觀科學與真實觀察去認識生命",
+            "傳統迷信比現代科學更具參考價值",
+            "日本的貓頭鷹比臺灣的貓頭鷹更聰明能幹",
+            "貓頭鷹在夜晚活動確實會帶來厄運，應該盡量驅趕"
+          ],
+          correct: 1,
+          explanation: "作者列舉不同地域截然不同的象徵，進而點出在野外真實遇見牠會發現牠圓滾滾很可愛，引導孩子以客觀科學眼光取代刻板迷思。",
+          quote: "段落[P2]：「不同地方的人們對貓頭鷹也有不同的看法……但是，如果真的在野外遇見牠，你可能很難把這些形容和牠聯想在一起。」"
+        },
+
+        // 第三層：批判評價 (4題)
+        {
+          id: 9,
+          level: 3,
+          question: "本文標題命名為《神秘的鄰居：領角鴞》，下列哪一項分析最能客觀評價這個標題的精妙之處？",
+          options: [
+            "「神秘」扣合夜行偽裝習性，「鄰居」點出生活於都會公園與校園周遭，兼具吸引力與真實生態特質",
+            "純粹是為了寫玄幻小說，文章內容其實缺乏科學依據",
+            "「鄰居」是指作者家隔壁住著一位養鳥的叔叔",
+            "這個標題太誇張，領角鴞白天根本不會躲在樹上"
+          ],
+          correct: 1,
+          explanation: "「神秘」傳神概括了夜行、樹冠保護色、轉頭270度的習性；「鄰居」則拉近距離，點明牠在都市近郊生活的情感連結。",
+          quote: "段落[P1]「在不遠處的樹上，就藏著一位神秘的鄰居」與段落[P7]「領角鴞，是我們在公園和校園裡都很有機會遇見的神秘鄰居」前後評價。"
+        },
+        {
+          id: 10,
+          level: 3,
+          question: "文中介紹領角鴞眼睛時，提到「有豐富視桿細胞與立體視覺」，同時也指出「眼球無法轉動」的生理限制，這種寫法有何科學價值？",
+          options: [
+            "批評領角鴞的演化很不成功",
+            "說明人類眼睛比所有動物都完美",
+            "只是一種湊字數的描寫手法",
+            "展現了嚴謹客觀的科普精神，讓學生理解生物構造是優點與代償演化（頸椎旋轉互補）並存的平衡"
+          ],
+          correct: 4,
+          explanation: "優質科普文章會客觀剖析生物優缺點與互補適應機制（眼球固定但靠270度頸椎旋轉），啟發孩子全面的科學探究思維。",
+          quote: "段落[P4]眼睛夜視、雙眼立體感與眼球轉動限制及頸椎270度代償之邏輯結構。"
+        },
+        {
+          id: 11,
+          level: 3,
+          question: "作者在談到落巢幼鳥時強調「少一點人為干預，反而可能是對牠最好的幫助」，這項觀點的核心生態倫理是什麼？",
+          options: [
+            "人類應該對野生動物冷眼旁觀，就算受傷也絕對不能通報",
+            "尊重野生動物獨立生存的自然法則，不以人類一廂情願的主觀愛心破壞自然的平衡與親鳥教養",
+            "因為照顧小鳥要花費太多時間和金錢，所以不值得去做",
+            "只有專業生物學家才有權利在公園裡看小鳥"
+          ],
+          correct: 2,
+          explanation: "保護動物不等於盲目帶回飼養；理解自然野性、尊重親鳥照顧才是成熟的現代野生動物保育倫理。",
+          quote: "段落[P6]：「少一點人為干預，反而可能是對牠最好的幫助……避免中斷親鳥照顧牠的過程。」"
+        },
+        {
+          id: 12,
+          level: 3,
+          question: "讀完本文後，若要對「領角鴞生活在臺灣校園與公園」的環境指標意義進行客觀評價，何者最貼切？",
+          options: [
+            "領角鴞只吃樹葉，對校園樹木會造成嚴重危害",
+            "這說明學校應該把樹木全部砍掉，以免學生被貓頭鷹嚇到",
+            "領角鴞作為城市食物鏈頂端的夜行猛禽，牠的存在代表校園綠地生態健全、生物多樣性豐富",
+            "這只是一件巧合，與都市環境品質沒有任何關聯"
+          ],
+          correct: 3,
+          explanation: "猛禽需要豐富的昆蟲、蜥蜴、鼠類維持生命，校園出現領角鴞是環境健康、無過度毒害與生態鏈完整的最佳綠色指標。",
+          quote: "段落[P2]棲地分布與段落[P5]肉食性食物網鏈結融會評價。"
+        },
+
+        // 第四層：應用創造 (4題)
+        {
+          id: 13,
+          level: 4,
+          question: "如果學校要在校園大樹下設立一塊「友善領角鴞觀察告示牌」，下列哪一句宣傳標語最溫暖且符合保育原則？",
+          options: [
+            "大聲喧嘩者，一律記過處分！",
+            "噓！樹上有雙圓滾滾的大眼睛：請安靜走過、保持距離，做領角鴞最好的溫柔鄰居！",
+            "歡迎全班爬上樹枝跟貓頭鷹貼身拍照！",
+            "拿強力探照燈照牠眼睛，比賽看誰先眨眼！"
+          ],
+          correct: 2,
+          explanation: "第二句標語生動勾勒出大眼睛形象，語氣溫柔且清楚傳達「保持安靜、保持距離、不干擾」的正確觀察態度。",
+          quote: "應用段落[P4]安靜休息與[P7]「不要大聲叫牠、不要急著靠近，安靜地保持距離」創作標語。"
+        },
+        {
+          id: 14,
+          level: 4,
+          question: "如果在校園花圃旁的走道上看見一隻未受傷、羽毛尚未長齊的領角鴞幼鳥，依據課文指引，你應該採取什麼最正確的行動？",
+          options: [
+            "立刻把牠抓進書包帶回教室當作寵物飼養",
+            "買熱狗麵包塞進幼鳥嘴巴裡幫牠補充熱量",
+            "把幼鳥扔進垃圾桶裡避免別人踩到",
+            "先停下腳步、保持適當距離觀察，確認周遭無野犬野貓威脅，讓親鳥守護，並報告師長或聯繫保育單位協助"
+          ],
+          correct: 4,
+          explanation: "遇到幼鳥落巢時「停、看、聽」，保持適當距離觀察、防範貓狗危險，通報專業協助而非擅自帶走，是最佳決策。",
+          quote: "應用段落[P6]落巢幼鳥觀察與少干預原則之情境實踐。"
+        },
+        {
+          id: 15,
+          level: 4,
+          question: "若你想以領角鴞的生理特徵（旋轉270度頸椎、第四趾對轉、超強夜視眼）為靈感設計一款「校園夜間巡邏無人機」，哪一項功能最巧妙？",
+          options: [
+            "搭載多光譜廣角夜視鏡頭、具備可旋轉270度靈活雲台，並配備如對趾般抓握穩固的樹枝起降爪",
+            "裝載大喇叭每天半夜播放流行歌曲吵醒學生",
+            "只能在白天飛行，天黑就必須關機睡覺",
+            "飛行時全身噴灑強烈殺蟲劑以消滅校園所有蟲類"
+          ],
+          correct: 1,
+          explanation: "將視桿夜視、270度頸椎廣角視野以及前二後二牢固抓握的仿生學原理轉化為無人機裝備，極具科技創意。",
+          quote: "應用段落[P4]夜視與頸椎、[P5]第四腳趾對轉機制之仿生科技設計。"
+        },
+        {
+          id: 16,
+          level: 4,
+          question: "課文提到領角鴞會捕食昆蟲、蜥蜴、青蛙與老鼠，這帶給我們在校園生態花園維護中什麼重要的啟發？",
+          options: [
+            "應該在校園花圃噴灑大量農藥，把小蟲子全部消滅乾淨",
+            "只要把老鼠全部抓光，領角鴞就會變成吃素的鳥類",
+            "避免施用化學農藥與毒鼠藥，保留落葉與多層次綠地，維持完整食物網，貓頭鷹才能安居",
+            "學校應該把所有樹洞填平，禁止鳥類築巢"
+          ],
+          correct: 3,
+          explanation: "領角鴞的生存依賴健康的生物多樣性，不噴毒藥、保護自然食物鏈是維護都會猛禽棲息的核心行動。",
+          quote: "應用段落[P5]肉食性猛禽食物鏈關係進行生態維護決策。"
+        }
+      ]
+    };
+  </script>
+
+  <!-- 本篇專屬小遊戲互動邏輯 (擴充) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const camouflageBtn = document.getElementById('gameCamouflageBtn');
+      const turnHeadBtn = document.getElementById('gameTurnHeadBtn');
+      const perchGripBtn = document.getElementById('gamePerchGripBtn');
+      const msgBox = document.getElementById('gameMessage');
+      const owlChar = document.getElementById('owlChar');
+
+      let currentHeadAngle = 0;
+
+      if (camouflageBtn && turnHeadBtn && perchGripBtn) {
+        camouflageBtn.addEventListener('click', function() {
+          if (window.SoundEffects) SoundEffects.play('click');
+          if (owlChar) {
+            owlChar.style.opacity = '0.4';
+            setTimeout(() => {
+              owlChar.style.opacity = '1';
+              owlChar.style.transform = 'scale(1.15)';
+            }, 500);
+            setTimeout(() => { if (owlChar) owlChar.style.transform = 'scale(1)'; }, 1000);
+          }
+          if (msgBox) msgBox.innerHTML = '🌲 <strong>天然迷彩衣！</strong>白天領角鴞躲在樹冠陰暗處，灰褐色斑紋與樹枝融為一體！「夜幕低垂，才張開圓滾滾的大眼睛」！';
+        });
+
+        turnHeadBtn.addEventListener('click', function() {
+          if (window.SoundEffects) SoundEffects.play('click');
+          currentHeadAngle = (currentHeadAngle === 0) ? 135 : (currentHeadAngle === 135 ? 270 : 0);
+          if (owlChar) owlChar.style.transform = `rotate(${currentHeadAngle}deg)`;
+          if (msgBox) msgBox.innerHTML = `🔄 <strong>頭部轉動 ${currentHeadAngle}°！</strong>眼球雖然不能轉動，但超靈活的頸椎可以轉動大約 270 度，輕鬆洞悉身後的動靜！`;
+        });
+
+        perchGripBtn.addEventListener('click', function() {
+          if (window.SoundEffects) {
+            SoundEffects.play('correct');
+            setTimeout(() => SoundEffects.play('fanfare'), 300);
+          }
+          if (owlChar) owlChar.style.transform = 'translateY(6px)';
+          if (msgBox) msgBox.innerHTML = '🐾 <strong>「前二後二」牢牢抓穩！</strong>第四根腳趾靈活轉到後方，緊緊扣住樹枝。保持安靜不打擾，你已獲得「校園生態守護大使」榮譽！🏆';
+        });
+      }
+    });
+  </script>
+</body>
+</html>

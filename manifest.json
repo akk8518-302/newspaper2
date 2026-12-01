@@ -40,5 +40,33 @@
     "gameTitle": "蘭嶼之夜：角鴞與海的約定探索之旅",
     "questionsCount": 16,
     "description": "跟著小馬搭船回蘭嶼，聆聽角鴞守護者的鳴叫，走進達悟族半穴居地下屋、體驗飛魚季的分工與感恩，許下屬於島嶼的永恆約定！"
+  },
+  {
+    "id": 4,
+    "file": "index5.html",
+    "title": "站在海裡的架子",
+    "issue": "【得報】第77期「故事」專欄",
+    "author": "小甜根",
+    "date": "2026-07-31",
+    "grade": "國小四年級",
+    "difficulty": "★★★",
+    "cover": "article4_page1.png",
+    "gameTitle": "嘉義沿海：小小蚵農與蚵架守護大冒險",
+    "questionsCount": 16,
+    "description": "走進嘉義沿海的潮間帶，用蚵架第一人稱的溫柔視角，體會潮起潮落間守護蚵仔安靜長大的耐力，領略「海的日子不是一下子完成的」生命智慧！"
+  },
+  {
+    "id": 5,
+    "file": "index6.html",
+    "title": "神秘的鄰居：領角鴞",
+    "issue": "【得報】第86期「說明」專欄",
+    "author": "塗振洋",
+    "date": "2026-10-02",
+    "grade": "國小四年級",
+    "difficulty": "★★",
+    "cover": "article5_page1.png",
+    "gameTitle": "校園夜探：神秘領角鴞探索大冒險",
+    "questionsCount": 16,
+    "description": "夜晚公園和學校大樹上，藏著一雙圓滾滾大眼睛！跟著生態鏡頭認識能轉頭270度、身穿天然迷彩衣的領角鴞，學會做野生動物溫柔的守護鄰居！"
   }
 ]

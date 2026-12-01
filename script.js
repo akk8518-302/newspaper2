@@ -443,12 +443,18 @@ function gradeOpenEndedAnswer(rawText, validText) {
   let feedback = '';
 
   const isSaltArticle = title.includes('鹽田');
-  const isIslandArticle = title.includes('角鴞') || title.includes('約定') || title.includes('蘭嶼');
+  const isIslandArticle = title.includes('蘭嶼') || (title.includes('約定') && !title.includes('領角鴞'));
+  const isOysterArticle = title.includes('架子') || title.includes('蚵架') || title.includes('蚵仔');
+  const isScopsOwlArticle = title.includes('領角鴞') || title.includes('神秘的鄰居');
 
   if (matchCount >= 4 && length >= 80) {
     score = Math.min(100, 95 + Math.floor(Math.random() * 5));
     grade = '優等';
-    if (isIslandArticle) {
+    if (isScopsOwlArticle) {
+      feedback = `🌟 哇！你的想法太專業且充滿愛心了！你不僅精準掌握了領角鴞「白天休息、樹洞繁衍、夜間捕食」的生態習性，更提出極具實踐性的友善校園行動方案（如不喧嘩、保持距離、減少農藥、保護老樹）。文字流暢且深具環境同理心，獲得最高肯定【優等】！`;
+    } else if (isOysterArticle) {
+      feedback = `🌟 哇！你的想法太深刻且充滿力量了！你不僅深刻理解了蚵架「海的日子不是一下子完成、默默守護把腳站穩」的哲理，更能真誠結合自己生活中的堅持經驗。文字真摯流暢、充滿堅韌與同理心，獲得最高肯定【優等】！`;
+    } else if (isIslandArticle) {
       feedback = `🌟 哇！你的想法太溫暖且深刻了！你不僅精準理解了達悟族「半穴居地下屋、靠背石與飛魚季」的文化內涵，更深刻體會到「不貪心、懂得感恩、與海約定共生」的永續哲理。結合生活中的愛惜資源實踐，充滿同理心與文采，獲得最高肯定【優等】！`;
     } else if (isSaltArticle) {
       feedback = `🌟 哇！你的想法太深刻又有創意了！你不僅精準運用了「陽光、海風、蒸發與碎瓦片吸熱」等日晒鹽核心原理，還展現出推廣兩百年文化資產與老祖先智慧的熱情。內容條理清晰、文筆豐富且充滿同理心，獲得最高肯定【優等】！`;
@@ -458,7 +464,11 @@ function gradeOpenEndedAnswer(rawText, validText) {
   } else if (matchCount >= 2 && length >= 50) {
     score = 88 + Math.floor(Math.random() * 5);
     grade = '甲等';
-    if (isIslandArticle) {
+    if (isScopsOwlArticle) {
+      feedback = `👏 表現得很棒！你的回答清楚表達了想要友善對待領角鴞的愛心，並且呼應了課文中保持距離、不打擾的觀念。如果能再多補充一點點關於「如何維護校園樹木或生態食物鏈」的具體行動，你的提案會更加完善喔！`;
+    } else if (isOysterArticle) {
+      feedback = `👏 表現得很棒！你的回答清楚表達了面對困難時的耐心與努力，並有呼應到課文中蚵架堅持站穩的精神。如果能再多加一點點具體的生活細節或內心轉折，你的分享會更具感染力喔！`;
+    } else if (isIslandArticle) {
       feedback = `👏 表現得很棒！你的回答清楚表達了對大自然的尊重與愛護，並且呼應了課文中角鴞守護者與不貪心、不浪費的精神。如果能再多補充一點點在生活中「如何落實珍惜或感恩分享」的具體小例子，你的分享會更加感動人心喔！`;
     } else if (isSaltArticle) {
       feedback = `👏 表現得很棒！你的回答清楚表達了想向大家介紹鹽田的想法，並呼應了課文中日晒鹽工序的特色。如果能再多補充一點點關於「為什麼要鋪碎瓦片」或「老祖先如何利用自然力量」的小細節，你的分享會更具吸引力喔！`;
@@ -468,7 +478,11 @@ function gradeOpenEndedAnswer(rawText, validText) {
   } else {
     score = 80 + Math.floor(Math.random() * 5);
     grade = '乙等';
-    feedback = `👍 寫得很用心！你已經突破了50字的挑戰，提出了可愛的點子。建議下次可以多融入課文提到的核心科學原理與老祖先智慧，分享內容會更充實、更有說服力喔！`;
+    if (isScopsOwlArticle) {
+      feedback = `👍 寫得很用心！你已經突破了50字的挑戰，提出了善良的點子。建議下次可以多融入課文提到的領角鴞習性（如樹洞築巢、不要隨意抓走幼鳥），內容會更有說服力與生態深度喔！`;
+    } else {
+      feedback = `👍 寫得很用心！你已經突破了50字的挑戰，提出了可愛的點子。建議下次可以多融入課文提到的核心科學原理與老祖先智慧，分享內容會更充實、更有說服力喔！`;
+    }
   }
 
   AppState.openEndedResult = {

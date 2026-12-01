@@ -4,10 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>神奇閱讀島 - 國小四年級 AI 深層閱讀互動網站</title>
+  <!-- 共用樣式：復古奶油／馬卡龍粉彩系 3D Q 版兒童遊戲風格 -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- 頂部導覽列 -->
   <header class="navbar">
     <div class="container nav-content">
       <a href="index.htm" class="logo-group">
@@ -17,12 +19,15 @@
           <span>國小四年級 AI 互動閱讀教室</span>
         </div>
       </a>
+
+      <!-- 學生座號與姓名輸入區 -->
       <div class="user-badge">
         <span>🎒 座號：</span>
         <input type="text" id="studentSeat" class="seat-input" placeholder="號碼" maxlength="3">
         <span>姓名：</span>
         <input type="text" id="studentName" class="name-input" placeholder="名字" maxlength="6">
       </div>
+
       <div class="nav-actions">
         <span class="tag-badge tag-grade">⭐ 國小四年級專用</span>
       </div>
@@ -31,6 +36,7 @@
 
   <main class="container">
 
+    <!-- 歡樂首頁橫幅 (Hero Banner) -->
     <section class="hero-banner">
       <div class="hero-text">
         <h2>歡迎來到「神奇閱讀島」！🎒✨</h2>
@@ -44,14 +50,16 @@
       </div>
     </section>
 
+    <!-- 課程清單區塊 -->
     <section>
       <div class="section-title">
         <h3>📚 精選探索課程清單</h3>
-        <span class="tag-badge tag-grade" id="courseTotalCount">共 3 篇精采閱讀</span>
+        <span class="tag-badge tag-grade" id="courseTotalCount">共 5 篇精采閱讀</span>
       </div>
 
+      <!-- 課程卡片容器 (動態自 manifest.json 載入，並保有靜態備援) -->
       <div class="courses-grid" id="coursesGrid">
-
+        
         <!-- 第 1 篇：什麼是天文鐘？ -->
         <div class="course-card">
           <div class="card-cover">
@@ -63,7 +71,9 @@
               <span>⭐ 難度 ★★</span>
             </div>
             <h4 class="card-title">什麼是天文鐘？</h4>
-            <p class="card-desc">你知道600多年前歐洲發明的天文鐘，是如何把整個宇宙星象裝進時鐘裡的嗎？快來探索神奇齒輪、骷髏人與金雞的整點報時秀！</p>
+            <p class="card-desc">
+              你知道600多年前歐洲發明的天文鐘，是如何把整個宇宙星象裝進時鐘裡的嗎？快來探索神奇齒輪、骷髏人與金雞的整點報時秀！
+            </p>
             <div class="card-footer">
               <span style="font-size: 0.85rem; font-weight: 700; color: #15803D;">🎮 齒輪與星象冒險</span>
               <a href="index2.html" class="btn-3d btn-primary">🚀 開始閱讀闖關</a>
@@ -82,7 +92,9 @@
               <span>⭐ 難度 ★★★</span>
             </div>
             <h4 class="card-title">一起去鹽田</h4>
-            <p class="card-desc">走進臺南北門200年歷史的井仔腳瓦盤鹽田！跟著阿公和小峻一起探索陽光、海風、潮汐與碎瓦片如何變出潔白海鹽的古老智慧！</p>
+            <p class="card-desc">
+              走進臺南北門200年歷史的井仔腳瓦盤鹽田！跟著阿公和小峻一起探索陽光、海風、潮汐與碎瓦片如何變出潔白海鹽的古老智慧！
+            </p>
             <div class="card-footer">
               <span style="font-size: 0.85rem; font-weight: 700; color: #15803D;">🎮 小小鹽工日晒大冒險</span>
               <a href="index3.html" class="btn-3d btn-primary">🚀 開始閱讀闖關</a>
@@ -101,7 +113,9 @@
               <span>⭐ 難度 ★★</span>
             </div>
             <h4 class="card-title">噓！角鴞聽見了海的約定</h4>
-            <p class="card-desc">跟著小馬搭船回蘭嶼，聆聽角鴞守護者的鳴叫，走進達悟族半穴居地下屋、體驗飛魚季的分工與感恩，許下屬於島嶼的永恆約定！</p>
+            <p class="card-desc">
+              跟著小馬搭船回蘭嶼，聆聽角鴞守護者的鳴叫，走進達悟族半穴居地下屋、體驗飛魚季的分工與感恩，許下屬於島嶼的永恆約定！
+            </p>
             <div class="card-footer">
               <span style="font-size: 0.85rem; font-weight: 700; color: #15803D;">🎮 角鴞與海的約定探索</span>
               <a href="index4.html" class="btn-3d btn-primary">🚀 開始閱讀闖關</a>
@@ -109,9 +123,52 @@
           </div>
         </div>
 
+        <!-- 第 4 篇：站在海裡的架子 -->
+        <div class="course-card">
+          <div class="card-cover">
+            <img src="article4_page1.png" alt="站在海裡的架子 封面圖片">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>【得報】第77期「故事」專欄</span>
+              <span>⭐ 難度 ★★★</span>
+            </div>
+            <h4 class="card-title">站在海裡的架子</h4>
+            <p class="card-desc">
+              走進嘉義沿海的潮間帶，用蚵架第一人稱的溫柔視角，體會潮起潮落間守護蚵仔安靜長大的耐力，領略「海的日子不是一下子完成的」生命智慧！
+            </p>
+            <div class="card-footer">
+              <span style="font-size: 0.85rem; font-weight: 700; color: #15803D;">🎮 小小蚵農與蚵架守護</span>
+              <a href="index5.html" class="btn-3d btn-primary">🚀 開始閱讀闖關</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 第 5 篇：神秘的鄰居：領角鴞 -->
+        <div class="course-card">
+          <div class="card-cover">
+            <img src="article5_page1.png" alt="神秘的鄰居：領角鴞 封面圖片">
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>【得報】第86期「說明」專欄</span>
+              <span>⭐ 難度 ★★</span>
+            </div>
+            <h4 class="card-title">神秘的鄰居：領角鴞</h4>
+            <p class="card-desc">
+              夜晚公園和學校大樹上，藏著一雙圓滾滾大眼睛！跟著生態鏡頭認識能轉頭270度、身穿天然迷彩衣的領角鴞，學會做野生動物溫柔的守護鄰居！
+            </p>
+            <div class="card-footer">
+              <span style="font-size: 0.85rem; font-weight: 700; color: #15803D;">🎮 校園夜探領角鴞大冒險</span>
+              <a href="index6.html" class="btn-3d btn-primary">🚀 開始閱讀闖關</a>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
 
+    <!-- 系統特色與使用指引 -->
     <section style="margin-top: 45px; background: #FFF; border: 3px solid #FFF; border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-clay);">
       <h3 style="color: #7C2D12; font-size: 1.3rem; margin-bottom: 15px; font-weight: 800;">💡 給老師與小朋友的學習指南</h3>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
@@ -142,6 +199,7 @@
 
   <script src="script.js"></script>
   <script>
+    // 動態載入課程清單 (如有 manifest.json 則自動同步最新清單)
     fetch('manifest.json')
       .then(res => res.json())
       .then(courses => {

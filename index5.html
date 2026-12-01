@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>站在海裡的架子 - 國小四年級深層閱讀互動網站</title>
+  <!-- 共用樣式：復古奶油／馬卡龍粉彩系 3D Q 版兒童遊戲風格 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.htm" class="logo-group">
+        <div class="logo-badge">🏰</div>
+        <div class="logo-text">
+          <h1>神奇閱讀島</h1>
+          <span>國小四年級 AI 互動閱讀教室</span>
+        </div>
+      </a>
+
+      <!-- 學生座號與姓名輸入區 -->
+      <div class="user-badge">
+        <span>🎒 座號：</span>
+        <input type="text" id="studentSeat" class="seat-input" placeholder="號碼" maxlength="3">
+        <span>姓名：</span>
+        <input type="text" id="studentName" class="name-input" placeholder="名字" maxlength="6">
+      </div>
+
+      <!-- 回首頁與功能快捷鍵 -->
+      <div class="nav-actions">
+        <a href="index.htm" class="btn-3d btn-secondary">🏠 返回首頁</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 文章標題與資訊區 -->
+    <section class="article-header">
+      <h2 id="articleTitle">站在海裡的架子</h2>
+      <div class="article-info-bar">
+        <span class="info-item">📚 <strong id="articleIssue">【得報】第77期「故事」專欄</strong></span>
+        <span class="info-item">✍️ 作者：<span id="articleAuthor">小甜根</span></span>
+        <span class="info-item">📅 日期：<span id="articleDate">2026年7月31日</span></span>
+        <span class="info-item">⭐ 難易度：<span id="articleDifficulty">★★★</span></span>
+      </div>
+    </section>
+
+    <!-- 文章閱讀區 (雙模式切換) -->
+    <section class="reading-section">
+      <div class="section-tabs">
+        <button class="tab-btn active" data-tab="tabGallery">
+          🖼️ 原始圖文排版
+        </button>
+        <button class="tab-btn" data-tab="tabText">
+          📖 清晰好讀文字
+        </button>
+      </div>
+
+      <!-- 模式一：原始雜誌圖片排版畫廊 -->
+      <div class="tab-pane" id="tabGallery" style="display: block;">
+        <div class="tab-content gallery-viewer">
+          <div class="gallery-thumbnails" id="galleryThumbs">
+            <button class="thumb-btn active" data-img="article4_page1.png">
+              <img src="article4_page1.png" alt="第1頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article4_page2.png">
+              <img src="article4_page2.png" alt="第2頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article4_page3.png">
+              <img src="article4_page3.png" alt="第3頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article4_page4.png">
+              <img src="article4_page4.png" alt="第4頁 縮圖">
+            </button>
+            <button class="thumb-btn" data-img="article4_page5.png">
+              <img src="article4_page5.png" alt="第5頁 縮圖">
+            </button>
+          </div>
+          <div class="gallery-main">
+            <img id="mainGalleryImg" src="article4_page1.png" alt="文章內容放大預覽">
+          </div>
+        </div>
+      </div>
+
+      <!-- 模式二：清晰好讀文字 (附朗讀與字級) -->
+      <div class="tab-pane" id="tabText" style="display: none;">
+        <div class="tab-content">
+          <div class="reader-controls">
+            <div class="font-size-group">
+              <span>🔤 文字大小：</span>
+              <button class="font-btn active" data-size="normal">正常</button>
+              <button class="font-btn" data-size="large">放大</button>
+              <button class="font-btn" data-size="xlarge">超大</button>
+            </div>
+            <div class="tts-group">
+              <button class="btn-3d btn-lemon" id="ttsPlayBtn">🔊 全文朗讀</button>
+              <button class="btn-3d btn-secondary" id="ttsStopBtn">⏹️ 停止</button>
+            </div>
+          </div>
+
+          <article class="text-reader font-normal" id="textReader">
+            <!-- 文章段落由 ARTICLE_DATA 自動注入 -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主題互動小遊戲：嘉義沿海：小小蚵農與蚵架守護大冒險 -->
+    <section class="game-section">
+      <div class="game-header">
+        <h3>🎮 <span id="gameTitle">嘉義沿海：小小蚵農與蚵架守護大冒險</span></h3>
+        <span class="tag-badge tag-game">四年級探索闖關</span>
+      </div>
+      <div class="game-container">
+        <div class="clock-stage" style="background: radial-gradient(circle, #0284C7 0%, #0369A1 60%, #0C4A6E 100%); border-radius: var(--radius-md); border: 4px solid #38BDF8; position: relative;">
+          <div style="position: absolute; top: 20px; right: 35px; font-size: 45px; transition: transform 0.4s ease;" id="gameSun">☀️</div>
+          <div style="position: absolute; top: 30px; left: 35px; font-size: 38px;" id="gameWind">🌬️</div>
+          
+          <div id="oysterRackStage" style="width: 240px; height: 180px; position: relative; border-bottom: 8px solid #94A3B8; display: flex; align-items: flex-end; justify-content: center; margin: 0 auto;">
+            <!-- 竹架與蚵串 -->
+            <div style="font-size: 54px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4)); transition: all 0.4s ease;" id="rackEmoji">🎋 🦪 🎋</div>
+            <div id="seaWater" style="position: absolute; bottom: 0; left: 0; right: 0; height: 0%; background: rgba(56, 189, 248, 0.6); transition: height 0.8s ease; border-radius: 8px 8px 0 0; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #FFF;">🌊</div>
+          </div>
+        </div>
+
+        <div class="game-controls">
+          <button class="btn-3d btn-secondary" id="gameTideInBtn">🌊 漲潮：海水抱住蚵串</button>
+          <button class="btn-3d btn-lemon" id="gameTideOutBtn">🪞 退潮：泥灘巡視竹架</button>
+          <button class="btn-3d btn-mint" id="gameStandFirmBtn">💪 把腳再站穩一點！</button>
+        </div>
+
+        <div class="game-message-box" id="gameMessage">
+          點擊上方按鈕，體會蚵架在海中潮起潮落間，守護小蚵仔安靜長大的溫柔與堅定！
+        </div>
+      </div>
+    </section>
+
+    <!-- 深層閱讀四層次測驗區 (16 題) -->
+    <section class="quiz-section">
+      <div class="quiz-header">
+        <h3>🎯 深層閱讀四層次闖關測驗</h3>
+        <span class="tag-badge tag-reading">全方位 16 題選擇題</span>
+      </div>
+
+      <!-- 四層次快速切換鈕 -->
+      <div class="level-nav">
+        <button class="level-pill active" data-level="all">🌟 全部題目 (16)</button>
+        <button class="level-pill" data-level="1">🔍 第一層：字面理解 (4)</button>
+        <button class="level-pill" data-level="2">💡 第二層：推論理解 (4)</button>
+        <button class="level-pill" data-level="3">⚖️ 第三層：批判評價 (4)</button>
+        <button class="level-pill" data-level="4">🚀 第四層：應用創造 (4)</button>
+      </div>
+
+      <!-- 題目渲染清單 -->
+      <div id="quizList">
+        <!-- 題目由 script.js 渲染 -->
+      </div>
+    </section>
+
+    <!-- 開放式思考題 (深度探究) 與 50 字防呆 -->
+    <section class="open-ended-section">
+      <div class="open-header">
+        <span style="font-size: 28px;">💭</span>
+        <h3>開放式思考題（深度探究）</h3>
+      </div>
+
+      <div class="open-prompt-box" id="openEndedPrompt">
+        思考題提示內容載入中...
+      </div>
+
+      <textarea id="openEndedInput" class="open-textarea" placeholder="請在此寫下你的精彩想法，分享你的生活經驗與豐富創意...（請至少寫滿 50 個字，完成後才能點擊送出喔！）"></textarea>
+
+      <!-- 50 字即時狀態與防呆提醒條 -->
+      <div class="char-counter-bar">
+        <div id="openEndedStatus" class="char-status under">
+          ✏️ 目前寫了 <strong>0</strong> 個字，再多寫 <strong>50</strong> 個字就能分享你的思考囉！加油，你可以的！✨
+        </div>
+        <button id="openEndedSubmitBtn" class="btn-3d btn-mint btn-disabled" disabled>
+          🚀 送出我的思考
+        </button>
+      </div>
+
+      <!-- 智慧評分結果卡片 -->
+      <div class="grading-result-card" id="openEndedResultCard">
+        <!-- 評分結果將在此動態顯示 -->
+      </div>
+    </section>
+
+    <!-- 學習成果統計與成績單匯出 -->
+    <section class="report-section">
+      <div class="section-title">
+        <h3>📊 學習成果與證書</h3>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-label">選擇題答對率</div>
+          <div class="stat-value" id="statCorrectCount">0 / 16</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">測驗總得分</div>
+          <div class="stat-value" id="statTotalScore">0 分</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">作答進度</div>
+          <div class="stat-value" id="statAnsweredProgress">0 / 16</div>
+        </div>
+      </div>
+
+      <!-- 榮譽證書與成績單預覽 (適合截圖與列印) -->
+      <div class="certificate-preview" id="certificateArea">
+        <div class="cert-header">
+          <h4>🏆 國小深層閱讀小達人 · 學習證書 🏆</h4>
+          <p>恭喜完成本篇深度閱讀挑戰，展現優秀的思考與探索力！</p>
+        </div>
+
+        <div class="cert-student-info">
+          <span>🎒 座號：<strong class="display-seat">--</strong></span>
+          <span>👦 姓名：<strong class="display-name">同學</strong></span>
+        </div>
+
+        <div class="cert-content">
+          <p>📝 <strong>四層次閱讀測驗成果：</strong><span id="certQuizScore">尚未完成</span></p>
+          <p>💡 <strong>開放式思考題評定：</strong><span id="certOpenScore">尚未評定</span></p>
+          <div style="margin: 12px 0; background: #FFF9ED; padding: 12px; border-radius: 8px; border-left: 4px solid #F59E0B;">
+            <strong>💬 學生思考作答：</strong>
+            <p id="certOpenText" style="margin-top: 6px; font-style: italic;">（送出思考題後將在此顯示）</p>
+          </div>
+          <p>👨‍🏫 <strong>老師智慧回饋評語：</strong><span id="certTeacherFeedback">完成思考題後自動生成</span></p>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 15px; justify-content: center; margin-top: 25px; flex-wrap: wrap;">
+        <button class="btn-3d btn-primary" id="exportCsvBtn">📥 匯出學習成績 (CSV)</button>
+        <button class="btn-3d btn-secondary" id="printCertBtn">🖨️ 列印 / 存為PDF學習證明</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>🌟 國小四年級深層閱讀互動教材產生系統 · 讓每個孩子愛上思考與閱讀 🌟</p>
+  </footer>
+
+  <!-- 共用互動腳本 -->
+  <script src="script.js"></script>
+
+  <!-- 本篇文章專屬資料設定 -->
+  <script>
+    window.ARTICLE_DATA = {
+      id: 4,
+      title: "站在海裡的架子",
+      issue: "【得報】第77期「故事」專欄",
+      author: "小甜根",
+      date: "2026年7月31日",
+      difficulty: "★★★",
+      gameTitle: "嘉義沿海：小小蚵農與蚵架守護大冒險",
+      gradingKeywords: [
+        '蚵架', '蚵仔', '嘉義', '大海', '海水', '潮水', '漲潮', '退潮', '泥灘', '等待', '堅持', '耐心', '站穩', '責任', '守護', '學習', '練習', '努力', '克服', '困難', '經驗', '學校', '生活', '時間', '完成'
+      ],
+      paragraphs: [
+        {
+          tag: "段落 [P1]",
+          title: "遇見海裡的黑竹架：蚵仔的家",
+          content: "嗨，我是小甜根。我在嘉義縣，遇到一排站在海裡的架子。我是一座蚵架。遠遠看，我像幾根黑黑的竹子，站在海水裡。有人經過時，會指著我問：「那是甚麼？」我很想回答：「我是蚵仔的家。」可是我不太會說話。我只會站著。"
+        },
+        {
+          tag: "段落 [P2]",
+          title: "漲潮時溫柔的擁抱與安靜長大",
+          content: "漲潮的時候，海水慢慢走過來。先碰到我的腳，再爬上我的身體，最後把掛在我身上的蚵串輕輕抱住。小小的蚵仔，就在水裡安靜長大。海水帶來食物。風帶來鹹味。太陽有時很亮，有時躲進雲裡。我每天都在等。等潮水來。等潮水退。"
+        },
+        {
+          tag: "段落 [P3]",
+          title: "退潮時如鏡的泥灘與仔細的蚵農",
+          content: "等人們走近，看看繩子有沒有鬆，看看蚵仔有沒有好好長大。退潮的時候，我的腳露出來。泥灘亮亮的，像一面剛洗過的鏡子。有人捲起褲管走過來。腳踩進軟軟的泥裡，發出噗哧、噗哧的聲音。他們彎下腰，摸摸蚵串，檢查竹架。動作不快，卻很仔細。我知道，海邊的工作不能只靠力氣。還要看天，看風，看潮水的臉色。有時候，風太大，我被吹得搖搖晃晃。有時候，日頭太烈，我晒得全身發熱。有時候，潮水來得急，拍得我差點站不穩。"
+        },
+        {
+          tag: "段落 [P4]",
+          title: "海的日子，本來就不是一下子完成的",
+          content: "可是我還是站著。因為蚵仔還在我身上。因為人們明天還會來看。因為海的日子，本來就不是一下子完成的。傍晚，夕陽落在水面上。我和其他蚵架一起站著，影子長長的。我們看起來有點像一排正在聽海說話的人。風問我：「站這麼久，不累嗎？」我想了想，沒有立刻回答。遠處有人收拾工具。海水又慢慢回來。"
+        },
+        {
+          tag: "段落 [P5]",
+          title: "把腳再站穩一點",
+          content: "小小的蚵仔，在水裡輕輕晃了一下。我把腳再站穩一點。——（故事完）"
+        }
+      ],
+      openEndedPrompt: "💡 深度探究題目：蚵架說：『海的日子，本來就不是一下子完成的。』面對大風烈日與急浪拍打，牠默默守護著蚵仔，把腳再站穩一點。在你的求學生活或成長經驗中，是否也曾遇過需要『耐心等待、堅持到底』的事情（例如：學習一項新運動、練習彈奏樂器、準備考試、或是克服害羞）？當時你是如何克服困難的？讀完蚵架的故事，帶給你什麼新的啟發？請寫下你的精彩思考吧！（請至少寫滿 50 個字，輸入框會自動過濾空格喔！）",
+      questions: [
+        // 第一層：字面理解 (4題)
+        {
+          id: 1,
+          level: 1,
+          question: "本篇文章的主角「我」是位在臺灣哪一個縣市海裡的什麼東西？",
+          options: [
+            "新北淡水海邊的大石頭",
+            "嘉義縣海裡的一座蚵架",
+            "屏東小琉球的珊瑚礁岩",
+            "臺南安平運河裡的小木船"
+          ],
+          correct: 2,
+          explanation: "文中第一頁明確指出，主角「我」是在嘉義縣海裡的一座蚵架。",
+          quote: "段落[P1]：「我在嘉義縣，遇到一排站在海裡的架子。我是一座蚵架。」"
+        },
+        {
+          id: 2,
+          level: 1,
+          question: "漲潮的時候，海水會慢慢走過來，最後會把掛在蚵架身上的什麼東西輕輕抱住？",
+          options: [
+            "捕魚用的大型手拋網",
+            "海邊漂流的木頭枯枝",
+            "掛在身上的蚵串",
+            "觀光客掉落的雨鞋"
+          ],
+          correct: 3,
+          explanation: "文中第二頁描寫海水漲潮：「先碰到我的腳，再爬上我的身體，最後把掛在我身上的蚵串輕輕抱住。」",
+          quote: "段落[P2]：「最後把掛在我身上的蚵串輕輕抱住。小小的蚵仔，就在水裡安靜長大。」"
+        },
+        {
+          id: 3,
+          level: 1,
+          question: "退潮的時候，泥灘看起來亮亮的，作者在文中把它比喻成什麼？",
+          options: [
+            "一面剛洗過的鏡子",
+            "一塊巨大好吃的巧克力蛋糕",
+            "一片無邊無際的金黃色沙漠",
+            "一張平整雪白的圖畫紙"
+          ],
+          correct: 1,
+          explanation: "文中第三頁寫道：「退潮的時候，我的腳露出來。泥灘亮亮的，像一面剛洗過的鏡子。」",
+          quote: "段落[P3]：「退潮的時候，我的腳露出來。泥灘亮亮的，像一面剛洗過的鏡子。」"
+        },
+        {
+          id: 4,
+          level: 1,
+          question: "蚵農捲起褲管走進軟軟的泥灘時，腳踩進泥裡會發出什麼樣生動有趣的聲音？",
+          options: [
+            "啪啦、啪啦的清脆拍打聲",
+            "咚咚、鏘鏘的熱鬧敲擊聲",
+            "呼嚕、呼嚕的呼嘯風聲",
+            "噗哧、噗哧的軟泥擠壓聲"
+          ],
+          correct: 4,
+          explanation: "文中第三頁描寫：「腳踩進軟軟的泥裡，發出噗哧、噗哧的聲音。」",
+          quote: "段落[P3]：「腳踩進軟軟的泥裡，發出噗哧、噗哧的聲音。他們彎下腰，摸摸蚵串，檢查竹架。」"
+        },
+
+        // 第二層：推論理解 (4題)
+        {
+          id: 5,
+          level: 2,
+          question: "文中提到「海邊的工作不能只靠力氣」，蚵農還需要看什麼的臉色來決定工作？",
+          options: [
+            "看電視氣象主播的臉色",
+            "看天，看風，看潮水的臉色",
+            "看市場魚販老闆的臉色",
+            "看岸邊參觀遊客的臉色"
+          ],
+          correct: 2,
+          explanation: "文中蚵架明白：「海邊的工作不能只靠力氣。還要看天，看風，看潮水的臉色。」說明沿海養殖必須高度配合大自然天候與潮汐節奏。",
+          quote: "段落[P3]：「我知道，海邊的工作不能只靠力氣。還要看天，看風，看潮水的臉色。」"
+        },
+        {
+          id: 6,
+          level: 2,
+          question: "為什麼蚵架每天都要經歷「等潮水來，等潮水退」的過程？推論這對蚵仔的成長有何關鍵影響？",
+          options: [
+            "漲潮時海水帶來浮游生物供蚵仔進食，退潮時接受陽光風吹鍛鍊肉質緊實健康",
+            "只是為了好玩，讓蚵仔像坐旋轉木馬一樣體驗高低起伏",
+            "為了趁海水退乾時把泥土洗乾淨給觀光客拍照",
+            "因為蚵架想趁退潮時偷偷躺下來休息睡覺"
+          ],
+          correct: 1,
+          explanation: "潮間帶養殖利用潮汐漲退，漲潮帶來食物、退潮曬太陽與海風，是臺灣沿海牡蠣成長的天然生命規律。",
+          quote: "段落[P2]：「海水帶來食物。風帶來鹹味。太陽有時很亮……等潮水來。等潮水退。」"
+        },
+        {
+          id: 7,
+          level: 2,
+          question: "面對大風吹拂、烈日曝晒與急浪拍打，蚵架為什麼依然堅毅地說「我還是站著」？",
+          options: [
+            "因為蚵架被強力膠水泥牢牢黏住拔不出來",
+            "因為蚵架根本感覺不到疼痛或害怕",
+            "因為有人拿木棍在後面嚴厲看守逼迫牠不能倒下",
+            "因為身上背負著保護蚵仔長大的責任，也珍惜與蚵農明天相會的約定與期盼"
+          ],
+          correct: 4,
+          explanation: "蚵架自述堅持的原因：「因為蚵仔還在我身上。因為人們明天還會來看。因為海的日子，本來就不是一下子完成的。」展現守護的責任擔當。",
+          quote: "段落[P4]：「可是我還是站著。因為蚵仔還在我身上。因為人們明天還會來看。因為海的日子，本來就不是一下子完成的。」"
+        },
+        {
+          id: 8,
+          level: 2,
+          question: "傍晚時，蚵架的影子長長的，作者描寫「我們看起來有點像一排正在聽海說話的人」，推論呈現出怎樣的氛圍？",
+          options: [
+            "海邊風浪太吵鬧，大家彼此都聽不到聲音",
+            "蚵架很害怕晚上的黑暗，大家聚在一起發抖",
+            "寧靜祥和、與大海溫柔相伴且充滿詩意的海岸黃昏意境",
+            "蚵架很生氣，準備要找海浪理論爭吵"
+          ],
+          correct: 3,
+          explanation: "擬人化描寫將一排排矗立海中的蚵架化為靜靜聆聽大海的人，勾勒出夕陽餘暉下人、物與自然和諧共存的靜謐美感。",
+          quote: "段落[P4]：「傍晚，夕陽落在水面上。我和其他蚵架一起站著，影子長長的。我們看起來有點像一排正在聽海說話的人。」"
+        },
+
+        // 第三層：批判評價 (4題)
+        {
+          id: 9,
+          level: 3,
+          question: "全文採用「第一人稱（我）」擬人化蚵架的角度來敘述，相較於一般客觀說明文，這種寫作手法有何優勢？",
+          options: [
+            "賦予無生命的竹架豐富的情感、責任感與生命力，讓讀者能感同身受蚵架的堅持與海邊歲月的溫柔",
+            "純粹是為了寫童話故事，缺乏任何自然生態與地理知識價值",
+            "只是為了讓文章字數變長，方便填滿雜誌排版頁面",
+            "會誤導讀者以為海裡的竹子真的會開口向人說話"
+          ],
+          correct: 1,
+          explanation: "擬人手法拉近讀者與海岸環境的距離，透過蚵架的「看」、「等」、「站穩」，深刻體會蚵農與自然的默契與敬意。",
+          quote: "全文敘事觀點與兒童文學藝術感染力之客觀評價。"
+        },
+        {
+          id: 10,
+          level: 3,
+          question: "課文中描寫蚵農在檢查蚵串與竹架時，「動作不快，卻很仔細」，作者特別強調這句話的深層用意是什麼？",
+          options: [
+            "批評老一輩蚵農工作速度太慢，效率不如現代機器",
+            "說明泥灘太滑太黏，走快一定會摔倒全身泥巴",
+            "表現蚵農只是在海邊散步打發時間，沒有認真工作",
+            "讚頌沿海勞動者順應自然節奏、細心呵護生命的敬業態度與踏實耐心的職人精神"
+          ],
+          correct: 4,
+          explanation: "「動作不快，卻很仔細」刻劃出漁民在惡劣自然條件下，依循自然節奏、一絲不苟檢查每一個繩結的敬業與深情。",
+          quote: "段落[P3]：「他們彎下腰，摸摸蚵串，檢查竹架。動作不快，卻很仔細。」"
+        },
+        {
+          id: 11,
+          level: 3,
+          question: "課文中說「海的日子，本來就不是一下子完成的」，下列哪一項對這句話的詮釋最深刻貼切？",
+          options: [
+            "抱怨海邊的日照時間太長，讓人覺得日子過得很慢",
+            "生命與成果的孕育需要時間的沉澱、耐心的等待與風浪的淬鍊，急躁不得",
+            "批評海邊養蚵太浪費時間，應該用化學藥劑加速催熟",
+            "說明大海每天都很懶惰，不肯準時完成工作"
+          ],
+          correct: 2,
+          explanation: "這句話是全篇的核心文眼，傳達了生命的成長（蚵仔長大、海浪起落）都需要順應時間的規律，蘊含著深邃的人生哲思。",
+          quote: "段落[P4]：「因為海的日子，本來就不是一下子完成的。」"
+        },
+        {
+          id: 12,
+          level: 3,
+          question: "讀完本文後，若要為「蚵架」在臺灣西南沿海生態與人文地景中的角色下一個註腳，何者最適當？",
+          options: [
+            "蚵架是插在海裡的廢棄竹子，破壞了原本平整的海岸風景",
+            "蚵架只是用來標示海水深度，沒有實質養殖價值",
+            "它是連結海洋養分、漁民生計與生命成長的溫暖守護者，展現了人與海共生的堅韌風景",
+            "蚵架會阻擋海浪前進，應該全面拆除改成水上摩托車賽道"
+          ],
+          correct: 3,
+          explanation: "蚵架如同一座座默默守候的家，承載著蚵仔的成長與蚵農的希望，是臺灣西海岸不可或缺的人文生態印記。",
+          quote: "全文主旨與人海共生之文化生態評價。"
+        },
+
+        // 第四層：應用創造 (4題)
+        {
+          id: 13,
+          level: 4,
+          question: "如果學校要為嘉義沿海蚵田舉辦「海洋之美」攝影展，想為這幅蚵架照片題一句充滿意境的宣傳標題，哪一句最棒？",
+          options: [
+            "黑色竹子插在海裡真奇怪，快來看！",
+            "大家趕快來吃蚵仔煎，蛋白質最豐富！",
+            "站成聽海說話的模樣：在潮起潮落間，守護每一個微小的生命",
+            "退潮時泥灘很髒，大家千萬不要靠近！"
+          ],
+          correct: 3,
+          explanation: "第三句標題融合「聽海說話」、「潮起潮落」與「守護生命」，深具文學美感與主題深度。",
+          quote: "綜合課文[P1]、[P4]、[P5]意象之創意文案創作。"
+        },
+        {
+          id: 14,
+          level: 4,
+          question: "如果四年級的你在學習才藝（如練琴、跳繩、寫毛筆字）遇到挫折想放棄時，蚵架的哪一句話最能鼓勵你堅持下去？",
+          options: [
+            "「遠遠看，我像幾根黑黑的竹子」",
+            "「海的日子，本來就不是一下子完成的」",
+            "「我不太會說話，我只會站著」",
+            "「腳踩進軟軟的泥裡，發出噗哧的聲音」"
+          ],
+          correct: 2,
+          explanation: "「海的日子，本來就不是一下子完成的」象徵任何紮實的能力與成長都需要時間一步步累積，能帶給面臨挫折的孩子莫大的耐心與勇氣。",
+          quote: "應用段落[P4]哲理句子轉化為生活學習態度。"
+        },
+        {
+          id: 15,
+          level: 4,
+          question: "若你想為嘉義東石布袋的小小蚵農設計一款富含教育意義的「潮間帶探索闖關卡」，下列哪一個任務最符合課文傳達的精神？",
+          options: [
+            "比賽誰能在泥灘上丟石頭砸中最多蚵架",
+            "比賽誰踩死最多泥灘裡爬行的小螃蟹",
+            "測量誰能在烈日下大聲抱怨最久",
+            "觀察潮汐規律，記錄漲潮時蚵仔進食與退潮時蚵農「摸蚵串、巡竹架」的細心守護步驟"
+          ],
+          correct: 4,
+          explanation: "第四項任務引導學童觀察自然潮汐規律、體會沿海漁民的細緻工序與對生命的呵護，富有教育意義。",
+          quote: "應用段落[P2]潮水進食與[P3]巡視竹架之觀察實踐。"
+        },
+        {
+          id: 16,
+          level: 4,
+          question: "文章結尾寫著：「小小的蚵仔，在水裡輕輕晃了一下。我把腳再站穩一點。」這句話帶給我們在面對責任時什麼深刻啟發？",
+          options: [
+            "當身邊的人或自己守護的對象遇到風浪時，我們要學會承擔責任、堅定信念，讓自己變得更穩重可靠",
+            "只要腳站穩就可以永遠不用回家吃飯睡覺",
+            "風浪來的時候只要閉上眼睛假裝沒看見就好",
+            "只有海裡的竹子才需要站穩，人類不需要任何責任感"
+          ],
+          correct: 1,
+          explanation: "蚵架為了保護小蚵仔在水裡安穩，默默「把腳再站穩一點」，展現了面對風浪考驗時守護所愛、不退縮的責任擔當。",
+          quote: "應用段落[P5]結尾「我把腳再站穩一點」之象徵意涵進行生命品格省思。"
+        }
+      ]
+    };
+  </script>
+
+  <!-- 本篇專屬小遊戲互動邏輯 (擴充) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const tideInBtn = document.getElementById('gameTideInBtn');
+      const tideOutBtn = document.getElementById('gameTideOutBtn');
+      const standFirmBtn = document.getElementById('gameStandFirmBtn');
+      const msgBox = document.getElementById('gameMessage');
+      const seaWater = document.getElementById('seaWater');
+      const rackEmoji = document.getElementById('rackEmoji');
+      const sun = document.getElementById('gameSun');
+
+      if (tideInBtn && tideOutBtn && standFirmBtn) {
+        tideInBtn.addEventListener('click', function() {
+          if (window.SoundEffects) SoundEffects.play('click');
+          if (seaWater) seaWater.style.height = '75%';
+          if (rackEmoji) rackEmoji.style.transform = 'scale(1.05)';
+          if (msgBox) msgBox.innerHTML = '🌊 <strong>漲潮了！</strong>海水慢慢漫過蚵架，輕輕抱住蚵串。海水帶來浮游食物，小蚵仔在水裡咕嚕咕嚕安靜長大囉！';
+        });
+
+        tideOutBtn.addEventListener('click', function() {
+          if (window.SoundEffects) SoundEffects.play('click');
+          if (seaWater) seaWater.style.height = '0%';
+          if (rackEmoji) rackEmoji.style.transform = 'scale(1)';
+          if (msgBox) msgBox.innerHTML = '🪞 <strong>退潮了！</strong>泥灘亮得像一面鏡子。蚵農捲起褲管走來（噗哧、噗哧！），摸摸蚵串、細心檢查竹架，動作不快卻很仔細！';
+        });
+
+        standFirmBtn.addEventListener('click', function() {
+          if (window.SoundEffects) {
+            SoundEffects.play('correct');
+            setTimeout(() => SoundEffects.play('fanfare'), 300);
+          }
+          if (sun) sun.style.transform = 'scale(1.2) rotate(15deg)';
+          setTimeout(() => { if (sun) sun.style.transform = 'scale(1)'; }, 400);
+          if (rackEmoji) rackEmoji.style.transform = 'translateY(4px)';
+          if (msgBox) msgBox.innerHTML = '💪 <strong>「我把腳再站穩一點！」</strong>面對風浪急浪與烈日曝晒，蚵架屹立不搖！「海的日子本來就不是一下子完成的」，你成功守護了蚵仔平安豐收！🏆';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
